@@ -215,7 +215,7 @@ function slash(mx,my){
   if(state!=='play'||P.cd>0)return;
   if(Math.abs(mx-P.x)>8)P.dir=mx>=P.x?1:-1;
   const hx=P.x+P.dir*HX,hy=HY,ang=Math.atan2(my-hy,mx-hx);
-  P.cd=1;P.sw=.2;P.swS*=-1;
+  P.cd=.2;P.sw=.2;P.swS*=-1;
   fx.push({k:'slash',x:hx,y:hy,ang,t:0,s:P.swS});
   let n=0;
   for(const p of phr.slice()){
@@ -313,10 +313,6 @@ function drawSlash(f){
 function drawPlayer(){
   const s=P.sw>0?Math.sin((1-P.sw/.2)*Math.PI):0;
   ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x,G+4,95,12,0,0,7);ctx.fill();
-  if(state==='play'&&P.cd>0){
-    ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(P.x-45,G+24,90,6);
-    ctx.fillStyle='#ff4f93';ctx.fillRect(P.x-45,G+24,90*(1-P.cd),6);
-  }
   ctx.save();
   if(P.inv>0&&((P.inv*18|0)%2))ctx.globalAlpha=.35;
   ctx.translate(P.x+P.dir*s*16,G);ctx.rotate(s*.1*P.dir*P.swS*-1);
